@@ -1,0 +1,26 @@
+LensLink 1.5  |  Android camera for OBS on a Mac
+
+1. Put your Android phone and Mac on the same trusted Wi-Fi network.
+2. Unzip LensLink-Mac.zip. Keep the whole LensLink folder together.
+   Double-click Start LensLink.command. Allow local network access if asked.
+   Keep the Terminal window open for the entire session.
+3. Your private dashboard opens on the Mac:
+   http://127.0.0.1:8765/
+   Scan its QR with your phone. Install LensLink.apk, return to the page
+   and tap Pair with this Mac. Or enter the Mac IPv4 address and all
+   12 digits manually. Only use the code from your own running dashboard.
+4. In OBS: Sources > + > Browser. Leave Local file unchecked. Paste:
+   http://127.0.0.1:8765/camera
+   Set width 1920, height 1080. For portrait, use 1080 by 1920.
+5. On Android, leave Use WebRTC off. Select Smooth, tap Start camera,
+   allow camera access and leave LensLink in the foreground.
+
+Reusing an older source? In its Properties click Refresh cache of current
+page once. If your browser lacks WebCodecs, select WebRTC on the phone.
+
+Tap Stop on Android when finished. Press Control-C in Terminal to end
+the session. Restarting the receiver generates a new private 12-digit code.
+Do not show the pairing screen on your stream.
+
+Full instructions: https://github.com/surragence/lenslink#readme
+Updates: https://github.com/surragence/lenslink/releases/latest

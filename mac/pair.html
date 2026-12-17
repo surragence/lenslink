@@ -1,0 +1,15 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pair LensLink</title>
+<style>body{font:18px/1.5 system-ui;background:#eaf0f9;color:#152746;margin:10vw auto;width:86%;max-width:480px}a{display:block;background:#2153d9;color:white;padding:16px;border-radius:16px;text-align:center;text-decoration:none;font-weight:600;margin:18px 0}a+a{background:white;color:#2153d9}</style>
+<h1>LensLink</h1>
+<p>This phone can reach your Mac. Install version 1.5 first, then return here and tap Pair.</p>
+<a href="/LensLink.apk">Download LensLink 1.5</a>
+<a id="pair">Pair with this Mac</a>
+<p id="message"></p>
+<script>
+const pin=location.hash.slice(1),ip=location.hostname
+if(/^\d{12}$/.test(pin)&&/^[\d.]+$/.test(ip)){
+  document.getElementById('pair').href=`intent://pair/${ip}/${pin}#Intent;scheme=lenslink;package=local.lenslink.camera;end`
+  document.getElementById('message').textContent=`If Pair doesn’t open the app, enter ${ip} and code ${pin} manually.`
+}else document.getElementById('message').textContent='Scan the QR code on the Mac again.'
+</script>

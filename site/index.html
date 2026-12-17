@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Turn an Android phone into a 1080p camera for OBS on Mac. Download LensLink and pair over local Wi-Fi. No account or watermark.">
+<title>LensLink — Android camera for OBS on Mac</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fd;color:#102344;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+main,nav,footer{width:min(1180px,89%);margin:auto}
+nav,footer,.actions,.brand,.framebar,.actions a,.source{display:flex;align-items:center;gap:14px}
+nav{padding:32px 0;gap:30px}
+a{color:#2049c6;text-underline-offset:4px;font-weight:550}
+a:hover{text-decoration:underline}
+nav a,.actions a{text-decoration:none}
+nav a{font-size:15px;color:#243855}
+.brand{font-size:26px;letter-spacing:-1.1px;font-weight:730;gap:10px;margin-right:auto}
+.hero{display:grid;grid-template-columns:44% 56%;align-items:center;padding:clamp(50px,10vh,120px) 0 clamp(80px,12vh,140px)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(47px,5.5vw,78px);letter-spacing:-.064em;line-height:1.02;font-weight:730}
+p{color:#495e7e}
+.hero p{margin:24px 0 30px;max-width:410px;font-size:19px;line-height:1.58}
+.actions{flex-wrap:wrap;gap:18px;font-size:15px}
+.actions a{gap:10px}
+.primary{color:white;background:#204fd6;border-radius:13px;padding:16px 21px;box-shadow:0 5px 12px #214ab21c}
+.primary:hover{background:#173bb0;text-decoration:none}
+small{display:block;margin-top:16px;font-size:14px;color:#546783}
+.visual{position:relative;padding:0 0 6% 9%;user-select:none}
+.monitor{border-radius:3%/4%;background:#152136;box-shadow:0 24px 50px #19275830;padding:0 1.65% 1.5%;color:white;font-size:clamp(10px,1vw,14px)}
+.framebar{height:3.2em;gap:.45em}
+.framebar i{background:#7184a5;border-radius:100%;width:.64em;height:.64em}
+.framebar span{margin-left:auto;color:#dfeaff}
+.stage,.phone{background:center/cover url(landscape.svg);aspect-ratio:16/9;position:relative}
+.stage{outline:1px solid #85acf5}
+.source{justify-content:flex-end;padding:2.6% 1% 1%;font-weight:500}
+.source b{display:inline-block;width:.65em;height:.65em;border-radius:50%;background:#ff736e;margin-right:.45em}
+.phone{position:absolute;bottom:-5%;left:0;width:55%;border:7px solid #0d182f;border-radius:10%/18%;box-shadow:0 21px 32px #1320493d,0 0 0 2px #596278;color:white}
+.phone:before{position:absolute;content:"";inset:0;background:linear-gradient(transparent 67%,#081633b3);border-radius:8%/15%}
+.phone svg{display:block;width:100%;position:relative}
+.steps{border-top:1px solid #cfd9ea;padding:50px 0 55px}
+h2{font-size:clamp(30px,3.5vw,45px);letter-spacing:-.05em}
+.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:32px}
+h3{font-size:20px;letter-spacing:-.035em;margin-bottom:10px}
+.guide p,footer{font-size:16px}
+.guide a,.guide button{display:inline-block;margin-top:14px}
+button{border:0;background:#dfebff;border-radius:8px;padding:10px 13px;color:#153ea9;cursor:pointer;font:600 14px inherit}
+code{display:block;font:14px ui-monospace,monospace;margin-top:14px;overflow-wrap:anywhere}
+footer{border-top:1px solid #cfd9ea;padding:25px 0 50px;justify-content:space-between;color:#516483;flex-wrap:wrap}
+@media(max-width:940px){.hero{grid-template-columns:1fr;gap:55px;padding:35px 0 75px}.hero p{max-width:540px}.visual{max-width:660px;width:100%;margin:auto}h1{font-size:clamp(44px,8vw,68px)}.guide{grid-template-columns:1fr;gap:32px}nav{gap:16px;padding:22px 0}.phone{border-width:5px}}
+@media(max-width:520px){.brand{font-size:22px}.brand svg{width:31px}nav a{font-size:14px}.hero p{font-size:17px}.actions{gap:14px}.primary{padding:14px}.actions a{font-size:14px}.source{font-size:9px;gap:7px}}
+</style>
+<nav><div class="brand"><svg width="40" height="40" viewBox="0 0 56 56" fill="none"><rect width="56" height="56" rx="15" fill="#2153d9"/><g stroke="white" stroke-width="3" stroke-linecap="round"><path d="M12 22V13H21M35 43H44V34"/><circle cx="28" cy="28" r="11"/></g><circle cx="28" cy="28" r="5" fill="white"/></svg>LensLink</div>
+<a href="#setup">Setup</a><a href="https://github.com/surragence/lenslink">GitHub ↗</a></nav>
+<main>
+<section class="hero">
+<div><h1>Your Android<br>camera in OBS.</h1>
+<p>Stream 1080p video straight to your Mac over local Wi-Fi. No account, subscription or watermark.</p>
+<div class="actions"><a class="primary" href="https://github.com/surragence/lenslink/releases/latest/download/LensLink-Mac.zip"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v11m-5-5 5 5 5-5M3 14v4h14v-4"/></svg>Download for Mac</a>
+<a href="https://github.com/surragence/lenslink/releases/latest/download/LensLink.apk">Android APK ↓</a></div>
+<small>Apple silicon &amp; Intel · Android 8+ · APK included in ZIP</small></div>
+<div class="visual" role="img" aria-label="An illustrated sunset seen through a phone camera and mirrored in an OBS preview on Mac">
+<div class="monitor"><div class="framebar"><i></i><i></i><i></i><span>OBS Studio</span></div><div class="stage"></div><div class="source"><span><b></b>Live</span>1920 × 1080 <span>30 fps</span></div></div>
+<div class="phone"><svg viewBox="0 0 320 180" fill="white"><path fill="none" stroke="white" stroke-width="1.5" d="M137 80V69H148M172 69H183V80M183 100V111H172M148 111H137V100"/>
+<circle cx="24" cy="22" r="4" fill="#fe5958"/><text x="34" y="26" font-size="12">1080p</text><circle cx="288" cy="90" r="16" stroke="white" stroke-width="2" fill="none"/><rect x="281" y="83" width="14" height="14" rx="3" fill="#ff504a"/><g font-size="11"><text x="71" y="161" fill="#ffe294">Raw</text><text x="118" y="161">Retro</text><text x="167" y="161">B&amp;W</text><text x="216" y="161">Cinema</text></g></svg></div>
+</div></section>
+<section class="steps" id="setup"><h2>From download to live video</h2>
+<div class="guide">
+<div><h3>1. Start on your Mac</h3><p>Unzip the Mac download. Open <b>Start LensLink.command</b> and leave Terminal running. Your private dashboard opens automatically.</p><a href="http://127.0.0.1:8765/">Open my local dashboard ↗</a></div>
+<div><h3>2. Pair your phone</h3><p>Join the same Wi-Fi and scan the QR on your Mac. Install the APK, return to the pairing page and tap <b>Pair with this Mac</b>. Each receiver launch creates a new 12-digit code.</p></div>
+<div><h3>3. Add the OBS source</h3><p>In OBS, add a <b>Browser</b> source at 1920 × 1080. Paste this URL, then tap <b>Start camera</b> on Android.</p><code>http://127.0.0.1:8765/camera</code><button type="button" id="copy">Copy OBS URL</button></div>
+</div></section>
+</main>
+<footer>LensLink 1.5 · Video stays on your network.<a href="https://github.com/surragence/lenslink#readme">Full guide &amp; troubleshooting ↗</a></footer>
+<script>
+document.getElementById('copy').onclick=async function(){
+  const code=document.querySelector('code')
+  try{await navigator.clipboard.writeText(code.textContent);this.textContent='Copied'}
+  catch{getSelection().selectAllChildren(code);this.textContent='Press ⌘C to copy'}
+  setTimeout(()=>this.textContent='Copy OBS URL',2000)
+}
+</script>
+</html>

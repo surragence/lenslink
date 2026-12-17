@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LensLink · Camera receiver</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eaf0f9;color:#152746;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+main{width:min(890px,92%);margin:clamp(24px,9vh,98px) auto}
+header,.line,footer,.download{display:flex;align-items:center;gap:14px}
+header{margin-bottom:26px}
+h1,h2,p{margin:0}
+h1{font-size:32px;letter-spacing:-1.4px}
+h2{font-size:23px;letter-spacing:-.65px;line-height:1.25}
+p,footer{color:#50617c}
+.flag{margin-left:auto;font-weight:550;font-size:14px;display:flex;align-items:center;gap:8px}
+.flag:before{content:"";width:9px;height:9px;background:#899ab3;border-radius:50%}
+.on:before{background:#1cb38a;box-shadow:0 0 0 4px #1cb38a23}
+article{background:white;border-radius:26px;overflow:hidden;box-shadow:0 12px 45px #284c8d0d}
+section{padding:32px 36px}
+.download{justify-content:space-between;background:#173eac;color:#fff;gap:28px}
+.download p{color:#e2ecff;max-width:465px;margin:10px 0 15px}
+#qr{width:144px;flex-shrink:0;background:#fff;border-radius:14px;padding:5px}
+#qr svg{display:block;width:100%;height:auto;shape-rendering:crispEdges}
+code{font:15px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:1fr 1.1fr}
+.row section+section{border-left:1px solid #dee6f2}
+.row p{margin:12px 0 20px;font-size:15px}
+label{font-size:14px;color:#50617c;display:block;margin-top:14px}
+strong{display:block;font-size:26px;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+#pin{color:#2153d9;word-spacing:.15em}
+button{background:#2153d9;color:white;padding:12px 17px;border:none;border-radius:11px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;margin-top:10px}
+button:hover{background:#103cae}
+footer{justify-content:center;font-size:14px;text-align:center;margin-top:22px}
+@media(max-width:800px){.row{display:block}.row section+section{border-left:none;border-top:1px solid #dee6f2}section{padding:24px}.download{flex-wrap:wrap}header{flex-wrap:wrap}#qr{width:128px}}
+</style>
+<main>
+<header><svg width="48" height="48" viewBox="0 0 56 56" fill="none"><rect width="56" height="56" rx="15" fill="#2153d9"/><g stroke="white" stroke-width="3" stroke-linecap="round"><path d="M12 22V13H21M35 43H44V34"/><circle cx="28" cy="28" r="11"/></g><circle cx="28" cy="28" r="5" fill="white"/></svg><h1>LensLink</h1><div class="flag" id="state" role="status">Connecting</div></header>
+<article>
+<section class="download"><div><h2>Pair LensLink 1.5</h2>
+<p>Scan with your phone on the same Wi-Fi. Install the update, return to the page and tap <b>Pair with this Mac</b>. Keep this QR code private.</p>
+<code id="link"></code></div><div id="qr"></div></section>
+<div class="row">
+<section><div class="line"><h2>Pair your phone</h2><span class="flag" id="phone">Waiting</span></div>
+<p id="diagnostic" role="status">For manual login, enter both fields in the app and tap <b>Start camera</b>.</p>
+<label>Mac address (IPv4)</label><strong id="ip"></strong>
+<label>Pairing code</label><strong id="pin"></strong></section>
+<section><div class="line"><h2>Connect OBS</h2><span class="flag" id="obs">Waiting</span></div>
+<p id="instructions">In <b>Sources</b>, select <b>+ → Browser</b>. Paste this URL and set the size to <b>1920 × 1080</b> for landscape video.</p>
+<code id="url">http://127.0.0.1:8765/camera</code><br>
+<button id="copy">Copy OBS URL</button></section></div>
+</article>
+<footer>Keep the LensLink Terminal window open while streaming. Press Control-C there to stop.</footer>
+</main>
+<script src="/qrcode.js"></script>
+<script>
+const el=id=>document.getElementById(id)
+el('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(el('url').textContent);el('copy').textContent='Copied'}
+  catch{getSelection().selectAllChildren(el('url'));el('copy').textContent='Press ⌘C to copy'}
+  setTimeout(()=>el('copy').textContent='Copy OBS URL',2200)
+}
+function flag(id,text,on){el(id).textContent=text;el(id).classList.toggle('on',on)}
+async function refresh(){
+  try{
+    const s=await (await fetch('/status')).json()
+    const url=s.ips.length?`http://${s.ips[0]}:8765/LensLink.apk`:'Connect your Mac to Wi-Fi'
+    if(el('link').textContent!==url||el('pin').textContent.replaceAll(' ','')!==s.pin){
+      el('link').textContent=url
+      el('qr').hidden=!s.ips.length
+      const qr=qrcode(0,'M');qr.addData(`http://${s.ips[0]}:8765/pair#${s.pin}`);qr.make()
+      el('qr').innerHTML=qr.createSvgTag(4,12)
+    }
+    el('ip').innerText=s.ips.join('\n')||'Offline'
+    el('pin').textContent=s.pin.match(/.{4}/g).join(' ')
+    const m=s.stats
+    el('diagnostic').textContent=s.direct?`Direct Wi-Fi · ${s.wire.fps??'—'} fps received · ${s.wire.mbps??'—'} Mbps`:
+      s.frames&&m?.fps!=null?
+      `${m.fps} fps · ${m.mbps} Mbps · ${m.loss}% loss · ${m.buffer??'—'} ms buffer · ${m.codec||'Video'} · ${m.freezes??0} freezes`:
+      s.frames?'Video received. Refresh the OBS source for live stats.':s.diagnostic||'For manual login, enter both fields in the app and tap Start camera.'
+    el('instructions').textContent=!s.obs?'Add a Browser Source in OBS and set it to 1920 × 1080.':
+      m?.direct?m.problem||`Direct Wi-Fi · ${m.fps} fps displayed · ${m.stalls} freezes. Longest gap: ${s.wire.captureGap} ms at phone, ${s.wire.arrivalGap} ms at Mac, ${m.gap} ms at display.`:
+      m?.webCodecs===false?'This browser lacks WebCodecs. Select WebRTC on the phone.':
+      !m?.webCodecs?'Update the existing Browser source: open Properties and click Refresh cache of current page.':
+      'Ready for Direct Wi-Fi. Leave “Use WebRTC” off on your phone.'
+    const low=s.frames.startsWith('Below')
+    flag('state',low?s.frames+' · Video hidden':s.frames?'Live at '+s.frames:s.ips.length?'Receiver running':'Wi-Fi unavailable',!!s.ips.length&&!low)
+    flag('phone',s.phone?'Paired':'Waiting',s.phone)
+    flag('obs',s.obs?'Ready':'Waiting',s.obs)
+  }catch{
+    flag('state','Restart LensLink',false)
+    for(const id of ['phone','obs'])flag(id,'Offline',false)
+    el('pin').textContent='—'
+  }
+  setTimeout(refresh,1200)
+}
+refresh()
+</script></html>

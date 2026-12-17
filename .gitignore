@@ -1,0 +1,17 @@
+.DS_Store
+build/*
+!build/check*.mjs
+dist/
+node_modules/
+*.apk
+*.idsig
+*.p12
+*.pass
+*.keystore
+*.jks
+*.pem
+*.key
+.env*
+*.mov
+*.mp4
+*.log

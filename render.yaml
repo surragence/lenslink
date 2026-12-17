@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: lenslink-surragence
+    runtime: static
+    buildCommand: test -f site/index.html
+    staticPublishPath: ./site

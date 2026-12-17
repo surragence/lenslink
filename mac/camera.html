@@ -1,0 +1,108 @@
+<!doctype html><meta charset="utf-8"><title>LensLink Camera</title>
+<style>body{margin:0}video{display:block;width:100vw;height:100vh;object-fit:contain;visibility:hidden}</style>
+<video autoplay muted playsinline></video>
+<canvas hidden style="position:fixed;inset:0;width:100vw;height:100vh;object-fit:contain"></canvas>
+<style>
+#setup{position:fixed;inset:0;background:#152746;color:white;display:grid;place-content:center;text-align:center;font:4vw/1.5 system-ui}
+#setup[hidden]{display:none}
+#setup span{font-size:2.4vw;color:#b8d2ff}
+</style>
+<div id="setup"><b>LensLink camera</b><span id="message">Connecting to the Mac receiver…</span></div>
+<script src="/direct.js"></script>
+<script>
+const video=document.querySelector('video'),viewer=crypto.randomUUID()
+const setup=document.getElementById('setup'),message=document.getElementById('message')
+const wire=directPlayer(document.querySelector('canvas'),setup,message)
+function fullHD(){
+  return Math.min(video.videoWidth,video.videoHeight)>=1080&&Math.max(video.videoWidth,video.videoHeight)>=1920
+}
+video.onresize=video.onloadedmetadata=()=>{
+  video.style.visibility=fullHD()?'visible':'hidden'
+  if(fullHD())setup.hidden=true
+}
+let pc,id,answer,started,lastFrame,count=0,fail=false,previous,metrics={}
+function closePeer(){
+  pc?.close()
+  video.style.visibility='hidden'
+  video.srcObject=null
+  pc=id=answer=null
+  previous=null
+  metrics={}
+  fail=false
+}
+async function receive(data){
+  closePeer()
+  id=data.id
+  started=lastFrame=Date.now()
+  pc=new RTCPeerConnection({iceServers:[]})
+  pc.ontrack=e=>{
+    video.srcObject=new MediaStream([e.track])
+    // One frame of slack absorbs short Wi-Fi bursts without a multi-frame queue.
+    try{
+      if('jitterBufferTarget' in e.receiver)e.receiver.jitterBufferTarget=33
+      else e.receiver.playoutDelayHint=0.033
+    }catch{}
+  }
+  await pc.setRemoteDescription({type:'offer',sdp:data.offer})
+  const codecs=RTCRtpReceiver.getCapabilities('video')?.codecs||[]
+  const rank=c=>({'video/H264':0,'video/VP8':1,'video/VP9':2}[c.mimeType]??3)
+  // Android's default WebRTC encoder advertises H.264 when MediaCodec supports it.
+  if(codecs.length&&data.offer.includes('H264/90000')){
+    try{pc.getTransceivers()[0].setCodecPreferences([...codecs].sort((a,b)=>rank(a)-rank(b)))}catch{}
+  }
+  await pc.setLocalDescription(await pc.createAnswer())
+  if(pc.iceGatheringState!=='complete')await new Promise(done=>{
+    pc.onicegatheringstatechange=()=>{if(pc.iceGatheringState==='complete')done()}
+    setTimeout(done,1600)
+  })
+  answer=pc.localDescription.sdp
+}
+async function sync(){
+  try{
+    const total=video.getVideoPlaybackQuality().totalVideoFrames
+    if(total!==count){lastFrame=Date.now();count=total}
+    const frames=wire.active?wire.frames:video.videoWidth&&Date.now()-lastFrame<1800?`${fullHD()?'':'Below 1080p: '}${video.videoWidth} × ${video.videoHeight}`:''
+    const failed=fail||pc?.connectionState==='failed'||(pc&&Date.now()-lastFrame>9500)
+    const stats=wire.active?wire.stats:{connection:pc?.connectionState,ice:pc?.iceConnectionState,width:innerWidth,height:innerHeight,webCodecs:typeof VideoDecoder==='function'}
+    if(pc){
+      const report=await pc.getStats()
+      for(const s of report.values()){
+        if(s.type!=='inbound-rtp'||s.kind!=='video')continue
+        if(!previous||previous.ssrc!==s.ssrc)previous=s
+        const seconds=(s.timestamp-previous.timestamp)/1000
+        if(seconds>=0.9){
+          const lost=Math.max(0,s.packetsLost-previous.packetsLost)
+          const packets=s.packetsReceived-previous.packetsReceived+lost
+          const emitted=s.jitterBufferEmittedCount-previous.jitterBufferEmittedCount
+          metrics={fps:Math.round((s.framesDecoded-previous.framesDecoded)/seconds),
+            loss:packets?(100*lost/packets).toFixed(1):'—',
+            mbps:((s.bytesReceived-previous.bytesReceived)*8/1e6/seconds).toFixed(1),
+            buffer:emitted?Math.round(1000*(s.jitterBufferDelay-previous.jitterBufferDelay)/emitted):null,
+            codec:report.get(s.codecId)?.mimeType?.split('/')[1],freezes:s.freezeCount,
+            jitter:Math.round(1000*s.jitter),keyframes:s.keyFramesDecoded,
+            dropped:s.framesDropped,delay:Math.round(1000*s.totalDecodeTime/Math.max(1,s.framesDecoded))}
+          previous=s
+        }
+        Object.assign(stats,metrics,{packets:s.packetsReceived,decoded:s.framesDecoded})
+      }
+    }
+    const result=await fetch('/obs',{method:'POST',body:JSON.stringify({viewer,id,answer,frames,failed,stats}),signal:AbortSignal.timeout(3000)})
+    const data=await result.json()
+    if(data.direct){
+      if(pc)closePeer()
+      wire.open();wire.update()
+      setTimeout(sync,500);return
+    }
+    wire.close()
+    message.textContent=data.busy?'Another camera source is active. Use Add Existing in OBS.':
+      !data.id?'OBS connected · Waiting for the Android camera':
+      frames.startsWith('Below')?'Waiting for 1080p video':'Phone paired · Starting camera…'
+    if(!data.id)closePeer()
+    else if(data.id!==id){
+      try{await receive(data)}catch(e){console.error(e);fail=true}
+    }else answer=null
+  }catch(e){message.textContent='Start LensLink on your Mac';if(Date.now()-lastFrame>5000)closePeer()}
+  setTimeout(sync,answer?30:500)
+}
+sync()
+</script>
