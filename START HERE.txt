@@ -4,6 +4,17 @@ LensLink 1.5  |  Android camera for OBS on a Mac
 2. Unzip LensLink-Mac.zip. Keep the whole LensLink folder together.
    Double-click Start LensLink.command. Allow local network access if asked.
    Keep the Terminal window open for the entire session.
+
+   If you see “Start LensLink.command” Not Opened:
+   The launcher isn’t notarized by Apple. If Apple could not verify it,
+   confirm you got the ZIP from https://github.com/surragence/lenslink/releases/latest.
+   a. Click Done in the warning. Keep the file.
+   b. Open the Apple menu > System Settings > Privacy & Security.
+   c. Scroll down to Security. Find Start LensLink.command and click Open Anyway.
+   d. Confirm Open if asked and use Touch ID or your Mac password.
+   If Open Anyway is missing, double-click the launcher again and return to
+   Privacy & Security. You usually only need to do this once per copy.
+
 3. Your private dashboard opens on the Mac:
    http://127.0.0.1:8765/
    Scan its QR with your phone. Install LensLink.apk, return to the page

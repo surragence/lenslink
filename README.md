@@ -6,6 +6,16 @@ Use your phone as a **1080p camera** in an OBS scene over local Wi-Fi. No accoun
 
 The Mac ZIP includes the receiver, runtime, Android APK and a [short setup note](START%20HERE.txt). Download this ZIP rather than GitHub's **Source code** archive.
 
+> [!IMPORTANT]
+> **“Start LensLink.command” Not Opened?** The launcher isn’t notarized by Apple. If macOS says Apple could not verify it, first confirm you downloaded the ZIP from the [official LensLink release](https://github.com/surragence/lenslink/releases/latest).
+>
+> 1. Click **Done** in the warning. Keep the file.
+> 2. Open the Apple menu → **System Settings → Privacy & Security**.
+> 3. Scroll down to **Security**. Find **Start LensLink.command** and click **Open Anyway**.
+> 4. Confirm **Open** if asked and authenticate with Touch ID or your Mac password.
+>
+> If **Open Anyway** is missing, double-click the launcher again and return to Privacy & Security. You usually only need to do this once per copy. [Apple’s instructions](https://support.apple.com/guide/mac-help/mh40616/mac)
+
 ## What you need
 
 - Apple silicon or Intel Mac running a recent macOS with [OBS Studio](https://obsproject.com/download) and its Browser Source.
@@ -14,7 +24,7 @@ The Mac ZIP includes the receiver, runtime, Android APK and a [short setup note]
 
 ## Quick start
 
-1. Double-click **Start LensLink.command** on this Mac. Allow local network access and incoming connections if prompted. Keep Terminal running. Reopen the dashboard at http://127.0.0.1:8765/ if needed.
+1. Unzip **LensLink-Mac.zip** and double-click **Start LensLink.command**. If macOS blocks it, follow the **Not Opened** steps above. Allow local network access and incoming connections if prompted. Keep Terminal running. Reopen the dashboard at http://127.0.0.1:8765/ if needed.
 2. On the same trusted Wi-Fi, scan the private Mac dashboard QR and download **LensLink 1.5**, or transfer `LensLink.apk` over USB. On Android 8 or newer, open the file and install LensLink. Return to the phone browser and tap **Pair with this Mac** to fill in the login details.
 3. In OBS on this Mac select **Sources → + → Browser**. Keep **Local file** off. Enter `http://127.0.0.1:8765/camera`, width **1920**, height **1080**. Under **Settings → Video**, also set canvas and output to **1920 × 1080** for Full HD output. Leave **Shutdown source when not visible** off. Use **Add Existing** to reuse the source across scenes. Only one receiver at a time can connect. On a fresh load the source displays a waiting screen until Full HD video arrives. If video drops after that, the source becomes transparent.
 4. In LensLink on Android, enter the Mac IPv4 address and 12 digits from the dashboard. Tap **Start camera** and allow camera access. Keep the app foregrounded. Rotate to landscape; for portrait change OBS dimensions to **1080 × 1920**. The on-phone buttons and preview labels are never transmitted.
@@ -41,7 +51,6 @@ Every running receiver generates its own random 12-digit code. Refreshing the da
 - Use the 5 GHz or 6 GHz band near your router. Avoid guest Wi-Fi or networks that isolate devices. LensLink requests native 1080p at up to 30 fps. Frame rate or compression may change with conditions. If the decoder receives a lower resolution, the source is hidden until Full HD resumes. Use a separate microphone in OBS.
 - If the phone cannot reach the Mac, check the IP, clock settings, macOS local network permission and firewall. Direct Wi-Fi and pairing use TCP 8765; optional WebRTC video uses UDP. No port forwarding is needed. If multiple Mac addresses appear, choose the one on the phone's network.
 - If OBS stays blank, check that **OBS** says **Ready** on the dashboard and no other tab or source has the camera URL open. Refresh the source, then restart the camera. The OBS URL and dashboard are only served on this Mac.
-- The Mac launcher is a shell script, not a notarized Mac app. If macOS blocks it, review the download and use [Apple's instructions for opening an app from an unidentified developer](https://support.apple.com/guide/mac-help/mh40616/mac). Alternatively, open Terminal in the unzipped folder and run `zsh "Start LensLink.command"`.
 
 ## Privacy
 

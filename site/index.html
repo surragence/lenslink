@@ -46,6 +46,11 @@ h3{font-size:20px;letter-spacing:-.035em;margin-bottom:10px}
 button{border:0;background:#dfebff;border-radius:8px;padding:10px 13px;color:#153ea9;cursor:pointer;font:600 14px inherit}
 code{display:block;font:14px ui-monospace,monospace;margin-top:14px;overflow-wrap:anywhere}
 footer{border-top:1px solid #cfd9ea;padding:25px 0 50px;justify-content:space-between;color:#516483;flex-wrap:wrap}
+.help-link{display:inline-block;margin-top:12px;font-size:15px}
+.mac-help{margin-top:36px;padding:24px clamp(18px,3vw,32px);background:#e5edfc;border-radius:16px;scroll-margin-top:24px}
+.mac-help p,.mac-help ol{font-size:16px}
+.mac-help ol{padding-left:22px;margin:14px 0}
+.mac-help li+li{margin-top:6px}
 @media(max-width:940px){.hero{grid-template-columns:1fr;gap:55px;padding:35px 0 75px}.hero p{max-width:540px}.visual{max-width:660px;width:100%;margin:auto}h1{font-size:clamp(44px,8vw,68px)}.guide{grid-template-columns:1fr;gap:32px}nav{gap:16px;padding:22px 0}.phone{border-width:5px}}
 @media(max-width:520px){.brand{font-size:22px}.brand svg{width:31px}nav a{font-size:14px}.hero p{font-size:17px}.actions{gap:14px}.primary{padding:14px}.actions a{font-size:14px}.source{font-size:9px;gap:7px}}
 </style>
@@ -57,7 +62,8 @@ footer{border-top:1px solid #cfd9ea;padding:25px 0 50px;justify-content:space-be
 <p>Stream 1080p video straight to your Mac over local Wi-Fi. No account, subscription or watermark.</p>
 <div class="actions"><a class="primary" href="https://github.com/surragence/lenslink/releases/latest/download/LensLink-Mac.zip"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v11m-5-5 5 5 5-5M3 14v4h14v-4"/></svg>Download for Mac</a>
 <a href="https://github.com/surragence/lenslink/releases/latest/download/LensLink.apk">Android APK ↓</a></div>
-<small>Apple silicon &amp; Intel · Android 8+ · APK included in ZIP</small></div>
+<small>Apple silicon &amp; Intel · Android 8+ · APK included in ZIP</small>
+<a class="help-link" href="#mac-help">Mac says “Not Opened”? See first-launch steps ↓</a></div>
 <div class="visual" role="img" aria-label="An illustrated sunset seen through a phone camera and mirrored in an OBS preview on Mac">
 <div class="monitor"><div class="framebar"><i></i><i></i><i></i><span>OBS Studio</span></div><div class="stage"></div><div class="source"><span><b></b>Live</span>1920 × 1080 <span>30 fps</span></div></div>
 <div class="phone"><svg viewBox="0 0 320 180" fill="white"><path fill="none" stroke="white" stroke-width="1.5" d="M137 80V69H148M172 69H183V80M183 100V111H172M148 111H137V100"/>
@@ -65,10 +71,21 @@ footer{border-top:1px solid #cfd9ea;padding:25px 0 50px;justify-content:space-be
 </div></section>
 <section class="steps" id="setup"><h2>From download to live video</h2>
 <div class="guide">
-<div><h3>1. Start on your Mac</h3><p>Unzip the Mac download. Open <b>Start LensLink.command</b> and leave Terminal running. Your private dashboard opens automatically.</p><a href="http://127.0.0.1:8765/">Open my local dashboard ↗</a></div>
+<div><h3>1. Start on your Mac</h3><p>Unzip the Mac download. Double-click <b>Start LensLink.command</b>. If macOS blocks it, <a style="display:inline" href="#mac-help">follow the steps below</a>. Leave Terminal running while you use the camera.</p><a href="http://127.0.0.1:8765/">Open my local dashboard ↗</a></div>
 <div><h3>2. Pair your phone</h3><p>Join the same Wi-Fi and scan the QR on your Mac. Install the APK, return to the pairing page and tap <b>Pair with this Mac</b>. Each receiver launch creates a new 12-digit code.</p></div>
 <div><h3>3. Add the OBS source</h3><p>In OBS, add a <b>Browser</b> source at 1920 × 1080. Paste this URL, then tap <b>Start camera</b> on Android.</p><code>http://127.0.0.1:8765/camera</code><button type="button" id="copy">Copy OBS URL</button></div>
-</div></section>
+</div>
+<aside class="mac-help" id="mac-help">
+<h3>“Start LensLink.command” Not Opened?</h3>
+<p>The launcher isn’t notarized by Apple. If macOS says Apple could not verify it, first confirm you downloaded the ZIP from the <a href="https://github.com/surragence/lenslink/releases/latest">official LensLink release</a>.</p>
+<ol>
+<li>Click <b>Done</b> in the warning. Keep the file.</li>
+<li>Open the Apple menu → <b>System Settings → Privacy &amp; Security</b>.</li>
+<li>Scroll down to <b>Security</b>. Find <b>Start LensLink.command</b> and click <b>Open Anyway</b>.</li>
+<li>Confirm <b>Open</b> if asked and authenticate with Touch ID or your Mac password.</li>
+</ol>
+<p>Can’t find <b>Open Anyway</b>? Double-click the launcher again, then return to Privacy &amp; Security. You usually only need to do this once per copy. <a href="https://support.apple.com/guide/mac-help/mh40616/mac">Apple’s instructions ↗</a></p>
+</aside></section>
 </main>
 <footer>LensLink 1.5 · Video stays on your network.<a href="https://github.com/surragence/lenslink#readme">Full guide &amp; troubleshooting ↗</a></footer>
 <script>
