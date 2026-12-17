@@ -2,7 +2,7 @@
 
 Use your phone as a **1080p camera** in an OBS scene over local Wi-Fi. No account, watermark, subscription or cloud video relay. The camera app includes front and rear camera switching, rotation, mirroring and four looks.
 
-**[Download for Mac](https://github.com/surragence/lenslink/releases/latest/download/LensLink-Mac.zip)** · [Android APK](https://github.com/surragence/lenslink/releases/latest/download/LensLink.apk) · [Release notes & checksums](https://github.com/surragence/lenslink/releases/latest)
+**[LensLink website](https://lenslink-surragence.onrender.com/)** · [Download for Mac](https://github.com/surragence/lenslink/releases/latest/download/LensLink-Mac.zip) · [Android APK](https://github.com/surragence/lenslink/releases/latest/download/LensLink.apk) · [Release notes & checksums](https://github.com/surragence/lenslink/releases/latest)
 
 The Mac ZIP includes the receiver, runtime, Android APK and a [short setup note](START%20HERE.txt). Download this ZIP rather than GitHub's **Source code** archive.
 
